@@ -37,9 +37,33 @@
     background-color: #e4e9f2;
     z-index: 9999;
     display: flex;
+    flex-direction: column;
+    gap: 16px;
     justify-content: center;
     align-items: center;
     transition: opacity 0.5s ease;
+    padding: 24px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  #loader-fallback {
+    display: none;
+    max-width: 340px;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.5;
+  }
+
+  #loader-fallback a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
   }
 
   /* 4. The Spinner Animation */
@@ -62,19 +86,29 @@
 
 <div id="loader">
   <div class="spinner"></div>
+  <div id="loader-fallback">
+    <div>Taking longer than expected to load inside the embedded frame.</div>
+    <a href="https://script.google.com/macros/s/AKfycbxcWVLIqM8xj_syY4e17bTuRpHo2jLjAwoMSvC70u1YXzeXQLP9uG9x77dKh5WN-GGqBg/exec" target="_top" rel="noopener noreferrer">Open Site Digital Archive Directly</a>
+  </div>
 </div>
 
 <iframe
   id="appFrame"
   src="https://script.google.com/macros/s/AKfycbxcWVLIqM8xj_syY4e17bTuRpHo2jLjAwoMSvC70u1YXzeXQLP9uG9x77dKh5WN-GGqBg/exec"
   title="SDA"
-  allow="camera"
+  allow="camera; fullscreen"
   onload="hideLoader()">
 </iframe>
 
 <script>
+  var loaderTimer = setTimeout(function() {
+    var fallback = document.getElementById('loader-fallback');
+    if (fallback) fallback.style.display = 'block';
+  }, 12000);
+
   // Function to hide the loader when the iframe reports it is loaded
   function hideLoader() {
+    clearTimeout(loaderTimer);
     var loader = document.getElementById('loader');
 
     // Slight delay to ensure the visual rendering is caught up
